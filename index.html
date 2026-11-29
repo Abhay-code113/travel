@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusEvents | Event Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="brand">
+        <div class="brand-icon">C</div>
+        <div>
+            <h2>CampusEvents</h2>
+            <small>College Event Management</small>
+        </div>
+    </div>
+    <span class="status">● System Online</span>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div>
+            <p class="eyebrow">COLLEGE EVENT MANAGEMENT SYSTEM</p>
+            <h1>Manage Events.<br><span>Make Memories.</span></h1>
+            <p>Book tickets, manage attendees and track event revenue in one place.</p>
+        </div>
+        <div class="hero-symbol">🎓</div>
+    </section>
+
+    <!-- Dashboard Statistics -->
+    <section class="stats-grid">
+        <div class="stat-card">
+            <span>Total Events</span>
+            <h2 id="totalEvents">0</h2>
+            <small>Registered events</small>
+        </div>
+        <div class="stat-card">
+            <span>Tickets Booked</span>
+            <h2 id="totalBookings">0</h2>
+            <small>Confirmed bookings</small>
+        </div>
+        <div class="stat-card">
+            <span>Available Seats</span>
+            <h2 id="availableSeats">0</h2>
+            <small>Across all events</small>
+        </div>
+        <div class="stat-card revenue">
+            <span>Total Revenue</span>
+            <h2 id="totalRevenue">₹0</h2>
+            <small>Confirmed ticket sales</small>
+        </div>
+    </section>
+
+    <!-- Events -->
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">DISCOVER</p>
+                <h2>Upcoming Events</h2>
+            </div>
+            <button class="outline-btn" onclick="showEventForm()">
+                + Add Event
+            </button>
+        </div>
+
+        <div id="eventList" class="event-grid"></div>
+    </section>
+
+    <!-- Add Event Form -->
+    <section id="eventFormSection" class="panel hidden">
+        <h2>Create New Event</h2>
+        <form id="eventForm" class="form-grid">
+            <input id="newEventName" placeholder="Event name" required>
+            <input id="newEventVenue" placeholder="Venue" required>
+            <input id="newEventDate" type="date" required>
+            <input id="newEventCapacity" type="number" min="1"
+                   placeholder="Maximum capacity" required>
+            <input id="newRegularPrice" type="number" min="0"
+                   placeholder="Regular price (₹)" required>
+            <input id="newVipPrice" type="number" min="0"
+                   placeholder="VIP price (₹)" required>
+            <button type="submit" class="primary-btn full-width">
+                Create Event
+            </button>
+        </form>
+    </section>
+
+    <!-- Ticket Booking -->
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">REGISTRATION</p>
+                <h2>Book Your Ticket</h2>
+            </div>
+        </div>
+
+        <div class="panel booking-panel">
+            <form id="bookingForm" class="form-grid">
+                <div>
+                    <label for="eventSelect">Select Event</label>
+                    <select id="eventSelect" required></select>
+                </div>
+
+                <div>
+                    <label for="attendeeName">Attendee Name</label>
+                    <input id="attendeeName" type="text"
+                           placeholder="Enter full name" required>
+                </div>
+
+                <div>
+                    <label for="attendeeEmail">Email Address</label>
+                    <input id="attendeeEmail" type="email"
+                           placeholder="example@email.com" required>
+                </div>
+
+                <div>
+                    <label for="ticketType">Ticket Type</label>
+                    <select id="ticketType" required>
+                        <option value="Regular">Regular</option>
+                        <option value="VIP">VIP</option>
+                        <option value="Premium">Premium</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="primary-btn full-width">
+                    Confirm Booking →
+                </button>
+            </form>
+            <p class="form-note">
+                If all seats are occupied, your registration will enter
+                the first-come-first-served waiting queue.
+            </p>
+        </div>
+    </section>
+
+    <!-- Booking List -->
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">REGISTRATION RECORDS</p>
+                <h2>Attendee & Booking List</h2>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>Attendee</th>
+                        <th>Event</th>
+                        <th>Type</th>
+                        <th>Seat</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="bookingTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Waitlist -->
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">QUEUE MANAGEMENT</p>
+                <h2>Waiting List</h2>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div id="waitlistContainer">
+                <p class="empty">No attendees in the waiting list.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Revenue Reports -->
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">ANALYTICS</p>
+                <h2>Event Revenue Reports</h2>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Event</th>
+                        <th>Capacity</th>
+                        <th>Booked</th>
+                        <th>Available</th>
+                        <th>Waitlist</th>
+                        <th>Revenue</th>
+                    </tr>
+                </thead>
+                <tbody id="reportTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 CampusEvents | College Event Management & Ticketing System</p>
+    <small>Developed using HTML, CSS and JavaScript</small>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
